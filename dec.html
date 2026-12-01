@@ -1,0 +1,851 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday & Forever With You 💍🎂</title>
+    <link rel="icon" href="IMG_20260905_142228929_HDR.jpg">
+    <!-- Tailwind CSS for responsive layout & styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes for romantic headings, Playfair Display & Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebratory bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom Romantic Theme & Animations */
+        :root {
+            --rose-soft: #fff1f2;
+            --rose-blush: #ffe4e6;
+            --rose-accent: #e11d48;
+            --gold-warm: #d97706;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 45%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4c0519;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Floating Hearts Background Animation */
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 228, 230, 0.9);
+            box-shadow: 0 20px 50px rgba(225, 29, 72, 0.12), 0 4px 15px rgba(217, 119, 6, 0.08);
+        }
+
+        /* Gentle Pulse for Proposal Ring */
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4));
+            }
+            50% {
+                transform: scale(1.08);
+                filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.8));
+            }
+        }
+
+        .ring-glow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+
+        /* Shake animation for playful "No" feedback */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        .shake-anim {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+
+        /* Candle Flame Flicker for Cake Modal */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.15) rotate(2deg); opacity: 0.85; }
+        }
+
+        .candle-flame {
+            transform-origin: bottom center;
+            animation: flicker 0.8s infinite alternate ease-in-out;
+        }
+
+        /* Knife Cutting Animation */
+        @keyframes sliceCake {
+            0% { transform: translate(40px, -40px) rotate(-15deg); opacity: 0; }
+            20% { transform: translate(10px, -25px) rotate(-10deg); opacity: 1; }
+            55% { transform: translate(0px, 18px) rotate(0deg); opacity: 1; }
+            75% { transform: translate(0px, 18px) rotate(0deg); opacity: 1; }
+            100% { transform: translate(35px, -30px) rotate(-12deg); opacity: 0.9; }
+        }
+
+        .knife-animate {
+            animation: sliceCake 3s infinite ease-in-out;
+        }
+
+        /* Modal Transitions */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .modal-hidden .modal-content {
+            transform: scale(0.92) translateY(16px);
+            opacity: 0;
+        }
+        .modal-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-visible .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Parchment Love Letter Texture */
+        .love-letter-paper {
+            background: linear-gradient(to bottom, #fffdf9 0%, #fef9f2 100%);
+            border: 1px solid #f3e5d0;
+            box-shadow: inset 0 0 30px rgba(217, 119, 6, 0.06);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Container for ambient floating hearts -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         SECTION 1: OPENING SCREEN (BIRTHDAY & MARRIAGE PROPOSAL)
+         ===================================================================== -->
+    <main id="proposal-screen" class="relative z-10 w-full max-w-xl glass-card rounded-3xl p-6 sm:p-10 text-center transition-all duration-500">
+        <!-- Decorative Top Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/90 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium mb-5 shadow-sm">
+            <span>✨ A Special Day & A Lifetime Question ✨</span>
+        </div>
+
+        <!-- Animated Ring & Cake Header Icon -->
+        <div class="flex justify-center items-center gap-3 text-4xl sm:text-5xl mb-4">
+            <span>🎂</span>
+            <span class="ring-glow inline-block text-5xl sm:text-6xl">💍</span>
+            <span>🌹</span>
+        </div>
+
+        <!-- Customize Her Name Here! -->
+        <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-rose-600 mb-3 leading-tight">
+            Happy Birthday to My Love! , My Sona❤️...
+        </h1>
+
+        <p class="font-serif-elegant italic text-lg sm:text-xl text-amber-700 mb-5">
+            To the woman who makes my every single day brighter...
+        </p>
+
+        <div class="space-y-3 text-rose-950/85 text-sm sm:text-base leading-relaxed mb-8 px-1 sm:px-4">
+            <p>
+                Celebrating your Birthday today reminds me How Lucky I am to walk beside you... You are <u><i>my best friend</u> , <u>my greatest adventure </u>,</i> and <u><i>my home</u></i>.
+            </p>
+            <p> Every year with you is my new favorite chapter. </p>
+            <p><b>Letter from heart ❤️</b> <br>
+            My Dear,<br>
+                It feels like finally finding home when I'm with you. Thank you for being the light that guides me, for loving me in all my messy imperfection, and for making every day brighter. You are my best friend, my confidant, and the love of my life. I cherish every moment we share, every laugh, every touch. I want u to know that I am so grateful to have u by my side...<br> My love for u grows deeper every single day...</p><br><h2>...<u>❤️LOVE U Sonaaaa❤️</u>...</h2>
+            <p class="font-serif-elegant font-semibold text-xl sm:text-2xl text-rose-700 pt-2">
+                On this special day, I want to ask you one question ???
+            </p>
+            <p class="font-serif-elegant font-bold text-2xl sm:text-3xl text-rose-600 pt-1">
+                Will you marry me?💍❤️ and Spend the rest of our lives together?❤️
+            </p>
+        </div>
+
+        <!-- Playful Message Box when "No" is clicked -->
+        <div id="no-feedback-box" class="hidden mb-6 mx-auto max-w-md rounded-2xl bg-amber-50 border-2 border-amber-300 px-4 py-3 text-amber-900 shadow-sm">
+            <p id="no-feedback-text" class="font-semibold text-base sm:text-lg text-rose-600">
+                Click on Yes option dear...😉❤️
+            </p>
+            <p id="no-subtext" class="text-xs sm:text-sm text-amber-800 mt-0.5">
+                Nice try, Birthday Girl! Forever is waiting on the other button!!!
+            </p>
+        </div>
+
+        <!-- Proposal Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[64px]">
+            <button
+                id="yes-btn"
+                onclick="handleProposalYes()"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold text-lg shadow-lg shadow-rose-500/30 hover:shadow-xl hover:shadow-rose-500/40 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
+            >
+                <span>Yes, I will!</span>
+                <span class="text-xl">❤️</span>
+            </button>
+
+            <button
+                id="no-btn"
+                onclick="handleProposalNo()"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/90 hover:bg-rose-50 text-rose-700 border border-rose-200 font-medium text-base shadow-sm transition-all duration-200 cursor-pointer"
+            >
+                No
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         SECTION 2: CELEBRATION, ROMANTIC QUESTIONS & SURPRISE POP-UPS
+         (Shown after she clicks "Yes")
+         ===================================================================== -->
+    <section id="celebration-screen" class="hidden relative z-10 w-full max-w-3xl space-y-6 transition-all duration-500">
+
+        <!-- Header Banner -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+            <div class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold mb-3 border border-amber-200">
+                🎉 SHE SAID YES! 🎉
+            </div>
+            <h2 class="font-script text-5xl sm:text-6xl text-rose-600 mb-2">
+                Forever Starts Today!
+            </h2>
+            <p class="text-rose-900/80 text-sm sm:text-base max-w-lg mx-auto">
+                You just made me the Happiest person in the world! Before we celebrate tonight, answer a few sweet questions & unlock your birthday surprises below.
+            </p>
+        </div>
+
+        <!-- Part A: Fun Romantic Questions with Interactive Options -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center gap-2 border-b border-rose-100 pb-3">
+                <span class="text-2xl">💭</span>
+                <h3 class="font-serif-elegant font-bold text-xl sm:text-2xl text-rose-800">
+                    A Few Romantic Questions For My Fiancée
+                </h3>
+            </div>
+
+            <!-- Question 1 -->
+            <div class="space-y-3">
+                <p class="font-medium text-rose-950 text-base sm:text-lg">
+                    1. What is the best birthday wish she gets this year? ✈️
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="q1-options">
+                    <button onclick="selectRomanticAnswer('q1', this, 'All your dreams will come true...')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>Every dream she's quietly working toward starts coming true... my dear!!!</span>
+                    </button>
+                    <button onclick="selectRomanticAnswer('q1', this, 'Peace of mind, good health and plenty of reasons to smile... Always keep on smiling and Shiv jii will always protect u✨')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>🏝️</span> <span>Peace of mind, good health and plenty of reasons to smile...</span>
+                    </button>
+                    <button onclick="selectRomanticAnswer('q1', this, 'I am always with u in all your good time as well as in your worst time... I am standing with You...❄️')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>🏔️</span> <span>Always having someone in her corner cheering loudest...</span>
+                    </button>
+                </div>
+                <p id="q1-response" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl px-4 py-2.5"></p>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="space-y-3 pt-2">
+                <p class="font-medium text-rose-950 text-base sm:text-lg">
+                    2. What is your favorite thing about our love story? 💕
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="q2-options">
+                    <button onclick="selectRomanticAnswer('q2', this, 'Laughing until our stomachs hurt is my favorite sound in the universe! 😂❤️')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>😂</span> <span>Our Endless Laughter</span>
+                    </button>
+                    <button onclick="selectRomanticAnswer('q2', this, 'Late-night talks with you make time stand completely still. 🌙✨')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>🌙</span> <span>Late-Night Talks</span>
+                    </button>
+                    <button onclick="selectRomanticAnswer('q2', this, 'Every ordinary errand feels like a date when I am holding your hand. 🤝💖')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>🤝</span> <span>Always Feeling at Home</span>
+                    </button>
+                </div>
+                <p id="q2-response" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl px-4 py-2.5"></p>
+            </div>
+
+             <!-- Question 3 -->
+            <div class="space-y-3 pt-2">
+                <p class="font-medium text-rose-950 text-base sm:text-lg">
+                    3. If you could freeze on emoment from the past to replay tonight, what would it be ? 💕
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="q2-options">
+                    <button onclick="selectRomanticAnswer('q2', this, 'A random laugh that went on way too long... 😂❤️')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>😂</span> <span>A random laugh that went on way too long</span>
+                    </button>
+                    <button onclick="selectRomanticAnswer('q2', this, 'A walk where nothing needed to be said...🌙✨')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>🌙</span> <span>A walk where nothing needed to be said</span>
+                    </button>
+                    <button onclick="selectRomanticAnswer('q2', this, ' Any moment as long as she  right there🤝💖')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                        <span>🤝</span> <span>Any moment as long as she's right there</span>
+                    </button>
+                </div>
+                <p id="q2-response" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl px-4 py-2.5"></p>
+            </div>
+        </div>
+
+        <!-- Part B: 3 Interactive Surprise Options (Opens Pop-up Modals) -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <span class="text-xs uppercase tracking-widest font-semibold text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full">
+                    Tap Each Option Below
+                </span>
+                <h3 class="font-serif-elegant font-bold text-2xl sm:text-3xl text-rose-800 mt-2">
+                    Pick Your Birthday Surprises 🎁
+                </h3>
+                <p class="text-sm text-rose-900/75 mt-1">
+                    Click on each card to open a special pop-up made just for you!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Option 1: Together Pictures -->
+                <button
+                    onclick="openModal('modal-memories')"
+                    class="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-gradient-to-b from-white to-rose-50 border-2 border-rose-200 hover:border-rose-500 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+                >
+                    <div class="w-16 h-16 rounded-2xl bg-rose-100 group-hover:bg-rose-500 text-3xl flex items-center justify-center mb-4 transition-colors duration-300 shadow-inner">
+                        <span class="group-hover:scale-110 transition-transform">📸</span>
+                    </div>
+                    <h4 class="font-serif-elegant font-bold text-lg text-rose-900 mb-1">
+                        Our Memories Together
+                    </h4>
+                    <p class="text-xs sm:text-sm text-rose-700/80 mb-4">
+                        Look back at our sweetest moments captured in time.
+                    </p>
+                    <span class="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-rose-600 group-hover:text-rose-700">
+                        Open Photo Gallery <span>→</span>
+                    </span>
+                </button>
+
+                <!-- Option 2: Cake Cutting Celebration -->
+                <button
+                    onclick="openModal('modal-cake')"
+                    class="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-gradient-to-b from-white to-amber-50/70 border-2 border-amber-200 hover:border-amber-500 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+                >
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 group-hover:bg-amber-500 text-3xl flex items-center justify-center mb-4 transition-colors duration-300 shadow-inner">
+                        <span class="group-hover:scale-110 transition-transform">🎂</span>
+                    </div>
+                    <h4 class="font-serif-elegant font-bold text-lg text-rose-900 mb-1">
+                        Birthday Cake Cutting
+                    </h4>
+                    <p class="text-xs sm:text-sm text-rose-700/80 mb-4">
+                        Make a birthday wish and cut your celebratory cake!
+                    </p>
+                    <span class="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-amber-700 group-hover:text-amber-800">
+                        Cut The Cake <span>→</span>
+                    </span>
+                </button>
+
+                <!-- Option 3: Romantic Love Letter -->
+                <button
+                    onclick="openModal('modal-letter')"
+                    class="group relative flex flex-col items-center text-center p-6 rounded-2xl bg-gradient-to-b from-white to-pink-50 border-2 border-pink-200 hover:border-pink-500 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
+                >
+                    <div class="w-16 h-16 rounded-2xl bg-pink-100 group-hover:bg-pink-500 text-3xl flex items-center justify-center mb-4 transition-colors duration-300 shadow-inner">
+                        <span class="group-hover:scale-110 transition-transform">💌</span>
+                    </div>
+                    <h4 class="font-serif-elegant font-bold text-lg text-rose-900 mb-1">
+                        A Note For Your Heart
+                    </h4>
+                    <p class="text-xs sm:text-sm text-rose-700/80 mb-4">
+                        Read a personal love letter written for your special day.
+                    </p>
+                    <span class="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-pink-600 group-hover:text-pink-700">
+                        Read Love Letter <span>→</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         POP-UP MODAL 1: TOGETHER PICTURES GALLERY
+         ===================================================================== -->
+    <div id="modal-memories" onclick="closeModalOnBackdrop(event, 'modal-memories')" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
+        <div class="modal-content relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-rose-100">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-memories')" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-2xl font-bold transition-colors cursor-pointer">
+                &times;
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="text-3xl">📸</span>
+                <h3 class="font-script text-4xl sm:text-5xl text-rose-600 mt-1">
+                    Our Favorite Moments Together
+                </h3>
+                <p class="text-xs sm:text-sm text-rose-800/75 mt-1">
+                    Every picture with you is my favorite memory.
+                </p>
+            </div>
+
+            <!-- Photo Grid: Replace the `src` attributes below with your own couple photos! -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Memory Card 1 -->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80"
+                        onerror="this.src='https://placehold.co/600x400/ffe4e6/e11d48?text=Our+First+Date+❤️'"
+                        alt="Couple holding hands at sunset"
+                        class="w-full h-48 object-cover"
+                    >
+                     <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">WELCOME to the World of Love Dear✨</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">Excited to share all the beautiful moments we've created together!</p>
+                    </div>
+                </div>
+
+                 <!-- Memory Card 2-->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="1760641616807.jpg"
+                        onerror="this.src='https://placehold.co/600x400/ffe4e6/e11d48?text=Our+First+Date+❤️'"
+                        alt="Couple holding hands at sunset"
+                        class="w-2/4 mx-auto h-2/4 object-cover"
+                    >
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Where It All Began ✨</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">The moment I knew my heart belonged to you.</p>
+                    </div>
+                </div>
+
+                <!-- Memory Card 3-->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="IMG_20251112_112229014_HDR.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fef3c7/d97706?text=Adventures+Together+🌹'"
+                        alt="Romantic couple smiling together"
+                        class="w-full h-48 object-cover"
+                     >
+                      <img
+                        src="IMG_20260123_151329014_HDR.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fef3c7/d97706?text=Adventures+Together+🌹'"
+                        alt="Romantic couple smiling together"
+                        class="w-full h-48 object-cover"
+                     >
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Endless Smiles & Adventures 🌍</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">Every place becomes paradise when I'm with you.</p>
+                    </div>
+                </div>
+
+                <!-- Memory Card 4 -->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="Snapchat-1085802480.jpg"
+                        onerror="this.src='https://placehold.co/600x400/ffe4e6/e11d48?text=Golden+Hour+Love+💛'"
+                        alt="Couple walking together in golden light"
+                        class="w-full h-48 object-cover"
+                    >
+                     <img
+                        src="Snapchat-605565225.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fef3c7/d97706?text=Adventures+Together+🌹'"
+                        alt="Romantic couple smiling together"
+                        class="w-full h-48 object-cover"
+                     >
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Golden Hour With You 🌅</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">You shine brighter than every sunset we've watched.</p>
+                    </div>
+                </div>
+
+                 <!-- Memory Card 5 -->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="IMG_20260503_093848808_HDR.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Forever+To+Go+💍'"
+                        alt="Couple celebrating love"
+                        class="w-full h-48 object-cover"
+                    >
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Some of the moment with u...</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">Which passes very soon as it comes and I will be missing all those moments with you, My Dear 💛</p>
+                    </div>
+                </div>
+
+                 <!-- Memory Card 6 -->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="Screenshot_20251028-062101.Phone.png"
+                        onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Forever+To+Go+💍'"
+                        alt="Couple celebrating love"
+                        class="w-full h-48 object-cover"
+                    >
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Moments which was so special...</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">These moments are etched in my heart forever.</p>
+                    </div>
+                </div>
+
+                <!-- Memory Card 7 -->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="IMG_20260905_142228929_HDR.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Forever+To+Go+💍'"
+                        alt="Couple celebrating love"
+                        class="w-full h-50 object-cover"
+                    >
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">In this look u look so gorgeous as my heart will stop beating...</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">You make my heart skip a beat every time I see you in this sareee.</p>
+                    </div>
+                </div>
+
+                <!-- Memory Card 8 -->
+                <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
+                    <img
+                        src="IMG-20251130-WA0006.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Forever+To+Go+💍'"
+                        alt="Couple celebrating love"
+                        class="w-full h-48 object-cover"
+                    >
+
+                     <img
+                        src="Snapchat-1085802480.jpg"
+                        onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Forever+To+Go+💍'"
+                        alt="Couple celebrating love"
+                        class="w-full h-48 object-cover"
+                    >
+
+                    <div class="p-3.5">
+                        <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Never Forget These Moments...</p>
+                        <p class="text-xs text-rose-700/80 mt-0.5">They are the treasures of our journey together. Love u so much my Sona...</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="closeModal('modal-memories')" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors cursor-pointer">
+                    Back to Surprises ❤️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         POP-UP MODAL 2: BIRTHDAY CAKE CUTTING CELEBRATION ....
+         ===================================================================== -->
+    <div id="modal-cake" onclick="closeModalOnBackdrop(event, 'modal-cake')" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
+        <div class="modal-content relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-200 text-center">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-cake')" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center text-2xl font-bold transition-colors cursor-pointer">
+                &times;
+            </button>
+
+            <h3 class="font-script text-4xl sm:text-5xl text-rose-600">
+                Make a Birthday Wish! 🎂
+            </h3>
+            <p class="text-xs sm:text-sm text-rose-800/80 mt-1 mb-4">
+                May every dream in your heart come true this year and always!
+            </p>
+
+            <!-- Interactive Animated SVG Cake Cutting Scene (Works 100% offline & smooth!) -->
+            <div class="relative mx-auto w-full max-w-xs bg-gradient-to-b from-rose-50 to-amber-50 rounded-2xl p-4 border border-amber-200/80 shadow-inner my-3">
+                <svg viewBox="0 0 260 220" class="w-full h-auto mx-auto overflow-visible" aria-label="Animated Birthday Cake Cutting">
+                    <!-- Decorative Sparkles -->
+                    <text x="25" y="45" font-size="16">✨</text>
+                    <text x="215" y="40" font-size="16">🎉</text>
+                    <text x="35" y="95" font-size="14">💖</text>
+                    <text x="210" y="100" font-size="14">✨</text>
+
+                    <!-- Cake Plate -->
+                    <ellipse cx="130" cy="192" rx="105" ry="14" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+                    <ellipse cx="130" cy="189" rx="92" ry="10" fill="#fffbeb"/>
+
+                    <!-- Bottom Tier -->
+                    <rect x="55" y="135" width="150" height="52" rx="12" fill="#fb7185"/>
+                    <path d="M55 148 Q73 160 92 148 T130 148 T168 148 T205 148 L205 139 Q205 135 195 135 L65 135 Q55 135 55 139 Z" fill="#fff1f2"/>
+                    <!-- Decorative Dots -->
+                    <circle cx="80" cy="168" r="3.5" fill="#fef08a"/>
+                    <circle cx="105" cy="168" r="3.5" fill="#fef08a"/>
+                    <circle cx="130" cy="168" r="3.5" fill="#fef08a"/>
+                    <circle cx="155" cy="168" r="3.5" fill="#fef08a"/>
+                    <circle cx="180" cy="168" r="3.5" fill="#fef08a"/>
+
+                    <!-- Top Tier -->
+                    <rect x="78" y="92" width="104" height="45" rx="10" fill="#f43f5e"/>
+                    <path d="M78 104 Q91 114 104 104 T130 104 T156 104 T182 104 L182 96 Q182 92 174 92 L86 92 Q78 92 78 96 Z" fill="#ffffff"/>
+
+                    <!-- Candles -->
+                    <g id="candles-group">
+                        <!-- Left Candle -->
+                        <rect x="102" y="66" width="7" height="26" rx="3" fill="#fde047"/>
+                        <path class="candle-flame" d="M105.5 48 C101 56 101 63 105.5 65 C110 63 110 56 105.5 48 Z" fill="#f97316"/>
+                        <!-- Center Candle -->
+                        <rect x="126.5" y="62" width="7" height="30" rx="3" fill="#60a5fa"/>
+                        <path class="candle-flame" d="M130 43 C125.5 51 125.5 59 130 61 C134.5 59 134.5 51 130 43 Z" fill="#f59e0b"/>
+                        <!-- Right Candle -->
+                        <rect x="151" y="66" width="7" height="26" rx="3" fill="#a78bfa"/>
+                        <path class="candle-flame" d="M154.5 48 C150 56 150 63 154.5 65 C159 63 159 56 154.5 48 Z" fill="#f97316"/>
+                    </g>
+
+                    <!-- Animated Cake Knife Slicing -->
+                    <g class="knife-animate">
+                        <!-- Blade -->
+                        <path d="M135 88 L195 65 L200 76 L138 96 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+                        <!-- Handle -->
+                        <rect x="194" y="60" width="34" height="12" rx="5" transform="rotate(-18 194 60)" fill="#b45309"/>
+                    </g>
+                </svg>
+            </div>
+
+            <p id="cake-wish-msg" class="text-sm font-medium text-rose-700 bg-rose-50 rounded-xl p-3 border border-rose-100 mb-5">
+                🎂 Happy Birthday to my future wife! Here's the first slice of our sweetest life together! 🍰💕
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="triggerCelebrationBurst()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white text-sm font-semibold shadow-md transition-all cursor-pointer">
+                    Blow Candles & Celebrate! 🎊
+                </button>
+                <button onclick="closeModal('modal-cake')" class="px-5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-sm font-semibold transition-colors cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================================================
+         POP-UP MODAL 4: ROMANTIC LOVE LETTER NOTE
+         ===================================================================== -->
+    <div id="modal-letter" onclick="closeModalOnBackdrop(event, 'modal-letter')" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
+        <div class="modal-content relative w-full max-w-xl max-h-[90vh] overflow-y-auto love-letter-paper rounded-3xl p-6 sm:p-10 shadow-2xl">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-letter')" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-rose-100/80 hover:bg-rose-200 text-rose-700 flex items-center justify-center text-2xl font-bold transition-colors cursor-pointer">
+                &times;
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="text-3xl">💌</span>
+                <h3 class="font-script text-4xl sm:text-5xl text-rose-600 mt-1">
+                    For You, On Your Birthday
+                </h3>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <!-- Customize this personal note with your own words & name! -->
+            <div class="space-y-4 font-serif-elegant text-rose-950/90 text-base sm:text-lg leading-relaxed">
+                <p class="italic text-rose-700 font-medium">
+                    My Dearest Love,
+                </p>
+                <p>
+                    Happy Birthday, my love! Today the world celebrates the day you were born, and I celebrate the greatest gift that has ever walked into my life—you.
+                </p>
+                <p>
+                    From our quiet moments of laughter to the dreams we stay up talking about, loving you has been the easiest and most wonderful thing I have ever done. You bring warmth, kindness, and magic into every corner of my life.
+                </p>
+                <p>
+                    Asking you to marry me today is my promise to stand by your side through every birthday, every adventure, and every season of life. I cannot wait to call you my wife and build a lifetime of memories together.
+                </p>
+                <div class="pt-3 text-right">
+                    <p class="italic text-rose-800">Forever & always yours,</p>
+                    <p class="font-script text-3xl sm:text-4xl text-rose-600 mt-1">
+                        Your Future Husband ❤️
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-7 text-center">
+                <button onclick="closeModal('modal-letter')" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+                    Keep This In My Heart 💖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERACTIVITY
+         ===================================================================== -->
+    <script>
+        // 1. Ambient Floating Hearts Generator
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const symbols = ['❤️', '💖', '💕', '✨', '🌸'];
+            const heartCount = 18;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = symbols[i % symbols.length];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                heart.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                heart.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // 2. Track playful "No" button clicks
+        let noClickCount = 0;
+        const playfulPrompts = [
+            {
+                main: "Click on Yes option 😉❤️",
+                sub: "Nice try, birthday girl! Forever is waiting on the other button!"
+            },
+            {
+                main: "Click on Yes option 😉❤️",
+                sub: "Oops! That button seems to be broken today—try the pink one!"
+            },
+            {
+                main: "Click on Yes option 😉❤️",
+                sub: "Are you sure? Look how sparkly that 'Yes, I will!' button is! 💍"
+            }
+        ];
+
+        function handleProposalNo() {
+            const feedbackBox = document.getElementById('no-feedback-box');
+            const feedbackText = document.getElementById('no-feedback-text');
+            const subText = document.getElementById('no-subtext');
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+
+            const prompt = playfulPrompts[noClickCount % playfulPrompts.length];
+            feedbackText.textContent = prompt.main;
+            subText.textContent = prompt.sub;
+
+            // Reveal and re-trigger shake animation
+            feedbackBox.classList.remove('hidden', 'shake-anim');
+            void feedbackBox.offsetWidth; // trigger reflow
+            feedbackBox.classList.add('shake-anim');
+
+            // Slightly grow the "Yes" button and shrink/nudge the "No" button
+            noClickCount++;
+            const scaleYes = Math.min(1 + noClickCount * 0.06, 1.25);
+            yesBtn.style.transform = `scale(${scaleYes})`;
+
+            const randomX = (Math.random() - 0.5) * 40;
+            const randomY = (Math.random() - 0.5) * 16;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(0.85, 1 - noClickCount * 0.04)})`;
+        }
+
+        // 3. Handle "Yes" Proposal Acceptance
+        function handleProposalYes() {
+            triggerCelebrationBurst();
+
+            const proposalScreen = document.getElementById('proposal-screen');
+            const celebrationScreen = document.getElementById('celebration-screen');
+
+            // Smooth fade transition
+            proposalScreen.style.opacity = '0';
+            proposalScreen.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                proposalScreen.classList.add('hidden');
+                celebrationScreen.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 350);
+        }
+
+        // 4. Celebratory Confetti Helper
+        function triggerCelebrationBurst() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#e11d48', '#fb7185', '#f59e0b', '#fbcfe8', '#ffffff']
+                });
+            }
+        }
+
+        // 5. Handle Romantic Multiple-Choice Questions
+        function selectRomanticAnswer(questionKey, buttonEl, message) {
+            const container = document.getElementById(`${questionKey}-options`);
+            const buttons = container.querySelectorAll('button');
+
+            // Reset styling on sibling buttons
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600', 'shadow-md');
+                btn.classList.add('bg-white/80', 'text-rose-900', 'border-rose-200');
+            });
+
+            // Highlight selected button
+            buttonEl.classList.remove('bg-white/80', 'text-rose-900', 'border-rose-200');
+            buttonEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600', 'shadow-md');
+
+            // Show sweet response
+            const responseEl = document.getElementById(`${questionKey}-response`);
+            responseEl.textContent = message;
+            responseEl.classList.remove('hidden');
+        }
+
+        // 6. Modal Open & Close Controls
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('modal-hidden');
+            modal.classList.add('modal-visible');
+            document.body.style.overflow = 'hidden';
+
+            if (modalId === 'modal-cake') {
+                triggerCelebrationBurst();
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('modal-visible');
+            modal.classList.add('modal-hidden');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event, modalId) {
+            if (event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        // Close active modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['modal-memories', 'modal-cake', 'modal-letter'].forEach(closeModal);
+            }
+        });
+
+        // Initialize floating hearts on page load
+        window.addEventListener('DOMContentLoaded', createFloatingHearts);
+    </script>
+</body>
+</html>
