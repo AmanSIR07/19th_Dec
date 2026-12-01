@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,152 +13,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
     <!-- Canvas Confetti for celebratory bursts -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-
-    <style>
-        /* Custom Romantic Theme & Animations */
-        :root {
-            --rose-soft: #fff1f2;
-            --rose-blush: #ffe4e6;
-            --rose-accent: #e11d48;
-            --gold-warm: #d97706;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 45%, #fef3c7 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            color: #4c0519;
-        }
-
-        .font-script {
-            font-family: 'Great Vibes', cursive;
-        }
-
-        .font-serif-elegant {
-            font-family: 'Playfair Display', serif;
-        }
-
-        /* Floating Hearts Background Animation */
-        .floating-heart {
-            position: fixed;
-            bottom: -10vh;
-            pointer-events: none;
-            z-index: 0;
-            animation: floatUp linear infinite;
-            opacity: 0.6;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
-            15% {
-                opacity: 0.7;
-            }
-            85% {
-                opacity: 0.6;
-            }
-            100% {
-                transform: translateY(-115vh) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
-        }
-
-        /* Glassmorphism Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 228, 230, 0.9);
-            box-shadow: 0 20px 50px rgba(225, 29, 72, 0.12), 0 4px 15px rgba(217, 119, 6, 0.08);
-        }
-
-        /* Gentle Pulse for Proposal Ring */
-        @keyframes pulseGlow {
-            0%, 100% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4));
-            }
-            50% {
-                transform: scale(1.08);
-                filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.8));
-            }
-        }
-
-        .ring-glow {
-            animation: pulseGlow 2.5s infinite ease-in-out;
-        }
-
-        /* Shake animation for playful "No" feedback */
-        @keyframes gentleShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            50% { transform: translateX(6px); }
-            75% { transform: translateX(-4px); }
-        }
-
-        .shake-anim {
-            animation: gentleShake 0.4s ease-in-out;
-        }
-
-        /* Candle Flame Flicker for Cake Modal */
-        @keyframes flicker {
-            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
-            50% { transform: scale(1.15) rotate(2deg); opacity: 0.85; }
-        }
-
-        .candle-flame {
-            transform-origin: bottom center;
-            animation: flicker 0.8s infinite alternate ease-in-out;
-        }
-
-        /* Knife Cutting Animation */
-        @keyframes sliceCake {
-            0% { transform: translate(40px, -40px) rotate(-15deg); opacity: 0; }
-            20% { transform: translate(10px, -25px) rotate(-10deg); opacity: 1; }
-            55% { transform: translate(0px, 18px) rotate(0deg); opacity: 1; }
-            75% { transform: translate(0px, 18px) rotate(0deg); opacity: 1; }
-            100% { transform: translate(35px, -30px) rotate(-12deg); opacity: 0.9; }
-        }
-
-        .knife-animate {
-            animation: sliceCake 3s infinite ease-in-out;
-        }
-
-        /* Modal Transitions */
-        .modal-backdrop {
-            transition: opacity 0.3s ease;
-        }
-        .modal-content {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-        }
-        .modal-hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-        .modal-hidden .modal-content {
-            transform: scale(0.92) translateY(16px);
-            opacity: 0;
-        }
-        .modal-visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .modal-visible .modal-content {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-        }
-
-        /* Parchment Love Letter Texture */
-        .love-letter-paper {
-            background: linear-gradient(to bottom, #fffdf9 0%, #fef9f2 100%);
-            border: 1px solid #f3e5d0;
-            box-shadow: inset 0 0 30px rgba(217, 119, 6, 0.06);
-        }
-    </style>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 selection:bg-rose-200 selection:text-rose-900">
 
     <!-- Container for ambient floating hearts -->
@@ -304,23 +160,23 @@
                 <p id="q2-response" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl px-4 py-2.5"></p>
             </div>
 
-             <!-- Question 3 -->
+            <!-- Question 3 -->
             <div class="space-y-3 pt-2">
                 <p class="font-medium text-rose-950 text-base sm:text-lg">
-                    3. If you could freeze on emoment from the past to replay tonight, what would it be ? 💕
+                    3. If you could freeze one moment from the past to replay tonight, what would it be ? 💕
                 </p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="q2-options">
-                    <button onclick="selectRomanticAnswer('q2', this, 'A random laugh that went on way too long... 😂❤️')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="q3-options">
+                    <button onclick="selectRomanticAnswer('q3', this, 'A random laugh that went on way too long... 😂❤️')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
                         <span>😂</span> <span>A random laugh that went on way too long</span>
                     </button>
-                    <button onclick="selectRomanticAnswer('q2', this, 'A walk where nothing needed to be said...🌙✨')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                    <button onclick="selectRomanticAnswer('q3', this, 'A walk where nothing needed to be said...🌙✨')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
                         <span>🌙</span> <span>A walk where nothing needed to be said</span>
                     </button>
-                    <button onclick="selectRomanticAnswer('q2', this, ' Any moment as long as she  right there🤝💖')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
+                    <button onclick="selectRomanticAnswer('q3', this, 'Any moment as long as she is right there 🤝💖')" class="p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-rose-50 hover:border-rose-400 text-left text-sm font-medium text-rose-900 transition-all cursor-pointer flex items-center gap-2">
                         <span>🤝</span> <span>Any moment as long as she's right there</span>
                     </button>
                 </div>
-                <p id="q2-response" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl px-4 py-2.5"></p>
+                <p id="q3-response" class="hidden text-sm font-medium text-rose-600 bg-rose-50/90 border border-rose-200 rounded-xl px-4 py-2.5"></p>
             </div>
         </div>
 
@@ -429,13 +285,13 @@
                         alt="Couple holding hands at sunset"
                         class="w-full h-48 object-cover"
                     >
-                     <div class="p-3.5">
+                    <div class="p-3.5">
                         <p class="font-serif-elegant font-semibold text-rose-900 text-sm">WELCOME to the World of Love Dear✨</p>
                         <p class="text-xs text-rose-700/80 mt-0.5">Excited to share all the beautiful moments we've created together!</p>
                     </div>
                 </div>
 
-                 <!-- Memory Card 2-->
+                <!-- Memory Card 2-->
                 <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
                     <img
                         src="1760641616807.jpg"
@@ -456,13 +312,13 @@
                         onerror="this.src='https://placehold.co/600x400/fef3c7/d97706?text=Adventures+Together+🌹'"
                         alt="Romantic couple smiling together"
                         class="w-full h-48 object-cover"
-                     >
-                      <img
+                    >
+                    <img
                         src="IMG_20260123_151329014_HDR.jpg"
                         onerror="this.src='https://placehold.co/600x400/fef3c7/d97706?text=Adventures+Together+🌹'"
                         alt="Romantic couple smiling together"
                         class="w-full h-48 object-cover"
-                     >
+                    >
                     <div class="p-3.5">
                         <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Endless Smiles & Adventures 🌍</p>
                         <p class="text-xs text-rose-700/80 mt-0.5">Every place becomes paradise when I'm with you.</p>
@@ -477,19 +333,19 @@
                         alt="Couple walking together in golden light"
                         class="w-full h-48 object-cover"
                     >
-                     <img
+                    <img
                         src="Snapchat-605565225.jpg"
                         onerror="this.src='https://placehold.co/600x400/fef3c7/d97706?text=Adventures+Together+🌹'"
                         alt="Romantic couple smiling together"
                         class="w-full h-48 object-cover"
-                     >
+                    >
                     <div class="p-3.5">
                         <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Golden Hour With You 🌅</p>
                         <p class="text-xs text-rose-700/80 mt-0.5">You shine brighter than every sunset we've watched.</p>
                     </div>
                 </div>
 
-                 <!-- Memory Card 5 -->
+                <!-- Memory Card 5 -->
                 <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
                     <img
                         src="IMG_20260503_093848808_HDR.jpg"
@@ -503,7 +359,7 @@
                     </div>
                 </div>
 
-                 <!-- Memory Card 6 -->
+                <!-- Memory Card 6 -->
                 <div class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/40 shadow-sm">
                     <img
                         src="Screenshot_20251028-062101.Phone.png"
@@ -539,14 +395,12 @@
                         alt="Couple celebrating love"
                         class="w-full h-48 object-cover"
                     >
-
-                     <img
+                    <img
                         src="Snapchat-1085802480.jpg"
                         onerror="this.src='https://placehold.co/600x400/fce7f3/be185d?text=Forever+To+Go+💍'"
                         alt="Couple celebrating love"
                         class="w-full h-48 object-cover"
                     >
-
                     <div class="p-3.5">
                         <p class="font-serif-elegant font-semibold text-rose-900 text-sm">Never Forget These Moments...</p>
                         <p class="text-xs text-rose-700/80 mt-0.5">They are the treasures of our journey together. Love u so much my Sona...</p>
@@ -564,7 +418,7 @@
     </div>
 
     <!-- =====================================================================
-         POP-UP MODAL 2: BIRTHDAY CAKE CUTTING CELEBRATION ....
+         POP-UP MODAL 2: BIRTHDAY CAKE CUTTING CELEBRATION
          ===================================================================== -->
     <div id="modal-cake" onclick="closeModalOnBackdrop(event, 'modal-cake')" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
         <div class="modal-content relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-200 text-center">
@@ -580,7 +434,7 @@
                 May every dream in your heart come true this year and always!
             </p>
 
-            <!-- Interactive Animated SVG Cake Cutting Scene (Works 100% offline & smooth!) -->
+            <!-- Interactive Animated SVG Cake Cutting Scene -->
             <div class="relative mx-auto w-full max-w-xs bg-gradient-to-b from-rose-50 to-amber-50 rounded-2xl p-4 border border-amber-200/80 shadow-inner my-3">
                 <svg viewBox="0 0 260 220" class="w-full h-auto mx-auto overflow-visible" aria-label="Animated Birthday Cake Cutting">
                     <!-- Decorative Sparkles -->
@@ -645,9 +499,8 @@
         </div>
     </div>
 
-
     <!-- =====================================================================
-         POP-UP MODAL 4: ROMANTIC LOVE LETTER NOTE
+         POP-UP MODAL 3: ROMANTIC LOVE LETTER NOTE
          ===================================================================== -->
     <div id="modal-letter" onclick="closeModalOnBackdrop(event, 'modal-letter')" class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center bg-rose-950/60 backdrop-blur-sm p-4">
         <div class="modal-content relative w-full max-w-xl max-h-[90vh] overflow-y-auto love-letter-paper rounded-3xl p-6 sm:p-10 shadow-2xl">
@@ -694,158 +547,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         JAVASCRIPT INTERACTIVITY
-         ===================================================================== -->
-    <script>
-        // 1. Ambient Floating Hearts Generator
-        function createFloatingHearts() {
-            const container = document.getElementById('hearts-container');
-            const symbols = ['❤️', '💖', '💕', '✨', '🌸'];
-            const heartCount = 18;
-
-            for (let i = 0; i < heartCount; i++) {
-                const heart = document.createElement('div');
-                heart.className = 'floating-heart';
-                heart.textContent = symbols[i % symbols.length];
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
-                heart.style.animationDuration = (Math.random() * 8 + 9) + 's';
-                heart.style.animationDelay = (Math.random() * 8) + 's';
-                container.appendChild(heart);
-            }
-        }
-
-        // 2. Track playful "No" button clicks
-        let noClickCount = 0;
-        const playfulPrompts = [
-            {
-                main: "Click on Yes option 😉❤️",
-                sub: "Nice try, birthday girl! Forever is waiting on the other button!"
-            },
-            {
-                main: "Click on Yes option 😉❤️",
-                sub: "Oops! That button seems to be broken today—try the pink one!"
-            },
-            {
-                main: "Click on Yes option 😉❤️",
-                sub: "Are you sure? Look how sparkly that 'Yes, I will!' button is! 💍"
-            }
-        ];
-
-        function handleProposalNo() {
-            const feedbackBox = document.getElementById('no-feedback-box');
-            const feedbackText = document.getElementById('no-feedback-text');
-            const subText = document.getElementById('no-subtext');
-            const noBtn = document.getElementById('no-btn');
-            const yesBtn = document.getElementById('yes-btn');
-
-            const prompt = playfulPrompts[noClickCount % playfulPrompts.length];
-            feedbackText.textContent = prompt.main;
-            subText.textContent = prompt.sub;
-
-            // Reveal and re-trigger shake animation
-            feedbackBox.classList.remove('hidden', 'shake-anim');
-            void feedbackBox.offsetWidth; // trigger reflow
-            feedbackBox.classList.add('shake-anim');
-
-            // Slightly grow the "Yes" button and shrink/nudge the "No" button
-            noClickCount++;
-            const scaleYes = Math.min(1 + noClickCount * 0.06, 1.25);
-            yesBtn.style.transform = `scale(${scaleYes})`;
-
-            const randomX = (Math.random() - 0.5) * 40;
-            const randomY = (Math.random() - 0.5) * 16;
-            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(0.85, 1 - noClickCount * 0.04)})`;
-        }
-
-        // 3. Handle "Yes" Proposal Acceptance
-        function handleProposalYes() {
-            triggerCelebrationBurst();
-
-            const proposalScreen = document.getElementById('proposal-screen');
-            const celebrationScreen = document.getElementById('celebration-screen');
-
-            // Smooth fade transition
-            proposalScreen.style.opacity = '0';
-            proposalScreen.style.transform = 'scale(0.95)';
-
-            setTimeout(() => {
-                proposalScreen.classList.add('hidden');
-                celebrationScreen.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }, 350);
-        }
-
-        // 4. Celebratory Confetti Helper
-        function triggerCelebrationBurst() {
-            if (typeof confetti === 'function') {
-                confetti({
-                    particleCount: 90,
-                    spread: 75,
-                    origin: { y: 0.6 },
-                    colors: ['#e11d48', '#fb7185', '#f59e0b', '#fbcfe8', '#ffffff']
-                });
-            }
-        }
-
-        // 5. Handle Romantic Multiple-Choice Questions
-        function selectRomanticAnswer(questionKey, buttonEl, message) {
-            const container = document.getElementById(`${questionKey}-options`);
-            const buttons = container.querySelectorAll('button');
-
-            // Reset styling on sibling buttons
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600', 'shadow-md');
-                btn.classList.add('bg-white/80', 'text-rose-900', 'border-rose-200');
-            });
-
-            // Highlight selected button
-            buttonEl.classList.remove('bg-white/80', 'text-rose-900', 'border-rose-200');
-            buttonEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600', 'shadow-md');
-
-            // Show sweet response
-            const responseEl = document.getElementById(`${questionKey}-response`);
-            responseEl.textContent = message;
-            responseEl.classList.remove('hidden');
-        }
-
-        // 6. Modal Open & Close Controls
-        function openModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (!modal) return;
-            modal.classList.remove('modal-hidden');
-            modal.classList.add('modal-visible');
-            document.body.style.overflow = 'hidden';
-
-            if (modalId === 'modal-cake') {
-                triggerCelebrationBurst();
-            }
-        }
-
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            if (!modal) return;
-            modal.classList.remove('modal-visible');
-            modal.classList.add('modal-hidden');
-            document.body.style.overflow = '';
-        }
-
-        function closeModalOnBackdrop(event, modalId) {
-            if (event.target.id === modalId) {
-                closeModal(modalId);
-            }
-        }
-
-        // Close active modal on Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                ['modal-memories', 'modal-cake', 'modal-letter'].forEach(closeModal);
-            }
-        });
-
-        // Initialize floating hearts on page load
-        window.addEventListener('DOMContentLoaded', createFloatingHearts);
-    </script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
